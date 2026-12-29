@@ -7,22 +7,31 @@
 <meta name="description" content="Baixe o app BreZZe Brasil e carregue andando.">
 <style>
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#061a3a; color:#fff; }
-  main { max-width:520px; margin:0 auto; padding:40px 22px 48px; text-align:center; }
-  .logo { font-size:44px; font-weight:800; letter-spacing:.5px; line-height:1.05; }
-  .logo .zz { background:linear-gradient(90deg,#fff,#38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .sub { margin:14px 0 30px; font-size:18px; color:#dbeafe; }
-  a.btn { display:block; margin:14px 0; padding:18px 20px; border-radius:16px; background:#fff; color:#061a3a; text-decoration:none; font-size:19px; font-weight:700; }
-  a.btn.primary { background:#38bdf8; color:#04122b; font-size:21px; padding:22px 20px; }
-  a.btn.ghost { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.55); font-weight:600; }
-  .stores { margin-top:8px; font-size:15px; color:#bfdbfe; }
-  .stores a { color:#fff; }
-  footer { margin-top:34px; font-size:14px; color:#93c5fd; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:#06245c;
+    background-color:#ffffff;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(6,36,92,.035) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(6,36,92,.03) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%); }
+  main { max-width:540px; margin:0 auto; padding:34px 22px 48px; text-align:center; }
+  .logo { display:block; width:min(460px,100%); margin:0 auto; mix-blend-mode:multiply; }
+  .linha { width:128px; height:6px; margin:18px auto 0; border-radius:99px;
+    background:linear-gradient(90deg,#06245c 0 42%,#38bdf8 42% 72%,#a3e635 72% 90%,#facc15 90% 100%); }
+  .sub { margin:18px 0 28px; font-size:19px; line-height:1.4; color:#123a7a; }
+  a.btn { display:block; margin:14px 0; padding:18px 20px; border-radius:16px; text-decoration:none; font-size:19px; font-weight:700;
+    background:linear-gradient(180deg,#ffffff,#e8eef7); color:#06245c; border:1px solid #c7d3e6;
+    box-shadow:0 8px 22px rgba(6,36,92,.10), inset 0 1px 0 #fff; }
+  a.btn.primary { background:linear-gradient(135deg,#06245c,#0369c9 58%,#38bdf8); color:#fff; font-size:21px; padding:22px 20px; border-color:#0369c9; }
+  a.btn.ghost { background:rgba(255,255,255,.82); }
+  .stores { margin-top:8px; font-size:15px; color:#47648f; }
+  .stores a { color:#0369c9; font-weight:600; }
+  footer { margin-top:34px; font-size:15px; font-weight:700; color:#06245c; }
 </style>
 </head>
 <body>
 <main>
-  <div class="logo">Bre<span class="zz">ZZ</span>e Brasil</div>
+  <img class="logo" src="/logo-brezzebrasil.webp" alt="BreZZe Brasil">
+  <div class="linha" aria-hidden="true"></div>
   <p class="sub">Bateria acabando? Pega uma BreZZe Brasil e carrega andando.</p>
 
   <a class="btn primary" id="app" href="https://play.google.com/store/apps/details?id=com.shareasy.brazil">Baixar o app</a>
