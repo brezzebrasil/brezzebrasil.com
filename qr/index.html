@@ -6,59 +6,74 @@
 <title>BreZZe Brasil</title>
 <meta name="description" content="Baixe o app BreZZe Brasil e carregue andando.">
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:#06245c;
-    background-color:#ffffff;
-    background-image:
-      repeating-linear-gradient(0deg, rgba(6,36,92,.035) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(90deg, rgba(6,36,92,.03) 0 1px, transparent 1px 4px),
-      linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%); }
-  main { max-width:540px; margin:0 auto; padding:34px 22px 48px; text-align:center; }
-  .logo { display:block; width:min(460px,100%); margin:0 auto; mix-blend-mode:multiply; }
-  .linha { width:128px; height:6px; margin:18px auto 0; border-radius:99px;
-    background:linear-gradient(90deg,#06245c 0 42%,#38bdf8 42% 72%,#a3e635 72% 90%,#facc15 90% 100%); }
-  .sub { margin:18px 0 28px; font-size:19px; line-height:1.4; color:#123a7a; }
-  a.btn { display:block; margin:14px 0; padding:18px 20px; border-radius:16px; text-decoration:none; font-size:19px; font-weight:700;
-    background:linear-gradient(180deg,#ffffff,#e8eef7); color:#06245c; border:1px solid #c7d3e6;
-    box-shadow:0 8px 22px rgba(6,36,92,.10), inset 0 1px 0 #fff; }
-  a.btn.primary { background:linear-gradient(135deg,#06245c,#0369c9 58%,#38bdf8); color:#fff; font-size:21px; padding:22px 20px; border-color:#0369c9; }
-  a.btn.ghost { background:rgba(255,255,255,.82); }
-  .stores { margin-top:8px; font-size:15px; color:#47648f; }
-  .stores a { color:#0369c9; font-weight:600; }
-  footer { margin-top:34px; font-size:15px; font-weight:700; color:#06245c; }
+:root{--azul:#052659;--azul2:#0369c9;--ceu:#38bdf8;--lima:#a3e635;--amarelo:#facc15;--prata:#dbe4f0;--tinta:#0a224e}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;color:var(--tinta);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+background-color:#fff;background-image:repeating-linear-gradient(0deg,rgba(5,38,89,.032) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(5,38,89,.026) 0 1px,transparent 1px 4px),radial-gradient(720px 360px at 50% -80px,rgba(56,189,248,.14),transparent 65%)}
+main{max-width:560px;margin:0 auto;padding:42px 24px 54px;animation:subir .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.logo{display:block;width:min(470px,100%);margin:0 auto;mix-blend-mode:multiply}
+.energia{display:flex;align-items:center;gap:10px;margin:26px auto 0;max-width:430px}
+.energia .trilho{flex:1;height:2px;background:linear-gradient(90deg,var(--azul),var(--ceu),var(--lima),var(--amarelo));border-radius:99px}
+.bateria{display:flex;gap:3px;padding:5px;border:2px solid var(--azul);border-radius:8px;position:relative}
+.bateria:after{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:4px;height:12px;background:var(--azul);border-radius:0 3px 3px 0}
+.bateria i{width:13px;height:20px;border-radius:3px;background:linear-gradient(180deg,#c9f16d,var(--lima));animation:carga 2.6s ease-in-out infinite}
+.bateria i:nth-child(2){animation-delay:.18s}.bateria i:nth-child(3){animation-delay:.36s}.bateria i:nth-child(4){animation-delay:.54s}
+@keyframes carga{0%,100%{opacity:.45}50%{opacity:1}}
+.painel{margin-top:30px;border-radius:28px;padding:30px 24px 24px;color:#fff;position:relative;overflow:hidden;
+background:linear-gradient(150deg,#041a42 0%,var(--azul) 42%,var(--azul2) 82%,#0ea5e9 115%);box-shadow:0 30px 60px rgba(5,38,89,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.painel:before{content:"";position:absolute;inset:auto -70px -110px auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(163,230,53,.35),transparent 65%)}
+.painel .kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#bae6fd;font-weight:700}
+.painel h1{font-size:31px;line-height:1.12;margin:12px 0 8px;font-weight:850;letter-spacing:-.02em}
+.painel p{margin:0 0 22px;color:#dbeafe;font-size:16px;line-height:1.5}
+a.cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;color:var(--azul);text-decoration:none;border-radius:18px;padding:19px 20px;font-size:19px;font-weight:800;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+a.cta .seta{font-size:22px;color:var(--azul2)}
+.lojas{display:flex;gap:10px;margin-top:12px;position:relative}
+.lojas a{flex:1;text-align:center;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:12px 8px;font-size:14px;font-weight:650;background:rgba(255,255,255,.08);backdrop-filter:blur(4px)}
+.lojas small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bae6fd;margin-bottom:3px}
+.tag{text-align:center;margin:24px 0 4px;font-size:21px;font-weight:850;letter-spacing:.01em;color:var(--azul)}
+.tag span{color:var(--azul2)}
+.lista{margin-top:22px;border-top:1px solid var(--prata)}
+.lista a{display:flex;align-items:center;gap:16px;padding:19px 4px;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--prata)}
+.lista .num{font-size:11px;font-weight:800;letter-spacing:.2em;color:#7d93b5}
+.lista .txt{flex:1}.lista b{display:block;font-size:17px}.lista small{color:#5b7296;font-size:13.5px}
+.lista .ir{font-size:20px;color:var(--azul2);transition:transform .25s}
+.lista a:hover .ir{transform:translateX(4px)}
+footer{margin-top:30px;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#7d93b5}
+@media (max-width:420px){.painel h1{font-size:27px} main{padding-top:32px}}
 </style>
 </head>
 <body>
 <main>
   <img class="logo" src="/logo-brezzebrasil.webp" alt="BreZZe Brasil">
-  <div class="linha" aria-hidden="true"></div>
+  <div class="energia" aria-hidden="true"><div class="trilho"></div><div class="bateria"><i></i><i></i><i></i><i></i></div><div class="trilho"></div></div>
 
-  <a class="btn primary" id="app" href="https://play.google.com/store/apps/details?id=com.shareasy.brazil">Baixar o app</a>
-  <p class="stores">
-    <a href="https://play.google.com/store/apps/details?id=com.shareasy.brazil">Android, Google Play</a>
-    &nbsp;·&nbsp;
-    <a href="https://apps.apple.com/br/app/id1463016592">iPhone, App Store</a>
-  </p>
-  <p class="sub">#PegaUmaBreZZe</p>
+  <section class="painel">
+    <div class="kicker">Energia em movimento</div>
+    <h1>Seu celular carregado, você em movimento.</h1>
+    <p>Baixe o app, retire um powerbank em uma estação BreZZe Brasil e devolva em qualquer outra.</p>
+    <a class="cta" id="app" href="https://play.google.com/store/apps/details?id=com.shareasy.brazil"><span>Baixar o app</span><span class="seta">→</span></a>
+    <div class="lojas">
+      <a href="https://play.google.com/store/apps/details?id=com.shareasy.brazil"><small>Android</small>Google Play</a>
+      <a href="https://apps.apple.com/br/app/id1463016592"><small>iPhone</small>App Store</a>
+    </div>
+  </section>
 
-  <a class="btn" href="https://brezzebrasil.com/">Site BreZZe Brasil</a>
-  <a class="btn" href="https://www.instagram.com/brezzebrasil/">Instagram @brezzebrasil</a>
-  <a class="btn ghost" href="mailto:brezze@brezzebrasil.com?subject=BreZZe%20Brasil">Falar por e-mail</a>
-  <a class="btn ghost" href="mailto:brezze@brezzebrasil.com?subject=Quero%20BreZZe%20Brasil%20no%20meu%20espa%C3%A7o">Quero BreZZe Brasil no meu espaço</a>
+  <p class="tag">#PegaUma<span>BreZZe</span></p>
 
-  </main>
+  <nav class="lista">
+    <a href="https://brezzebrasil.com/"><span class="num">01</span><span class="txt"><b>Site BreZZe Brasil</b><small>Conheça a solução completa</small></span><span class="ir">→</span></a>
+    <a href="https://www.instagram.com/brezzebrasil/"><span class="num">02</span><span class="txt"><b>Instagram</b><small>@brezzebrasil</small></span><span class="ir">→</span></a>
+    <a href="mailto:brezze@brezzebrasil.com?subject=BreZZe%20Brasil"><span class="num">03</span><span class="txt"><b>Falar por e-mail</b><small>brezze@brezzebrasil.com</small></span><span class="ir">→</span></a>
+    <a href="mailto:brezze@brezzebrasil.com?subject=Quero%20BreZZe%20Brasil%20no%20meu%20espa%C3%A7o"><span class="num">04</span><span class="txt"><b>BreZZe Brasil no meu espaço</b><small>Para shoppings, bares, hotéis e eventos</small></span><span class="ir">→</span></a>
+  </nav>
+
+  <footer>BreZZe Brasil · Curitiba · Brasil</footer>
+</main>
 <script>
-  (function () {
-    var ua = navigator.userAgent || "";
-    var btn = document.getElementById("app");
-    if (/iPhone|iPad|iPod/i.test(ua)) {
-      btn.href = "https://apps.apple.com/br/app/id1463016592";
-      btn.textContent = "Baixar o app no iPhone";
-    } else if (/Android/i.test(ua)) {
-      btn.href = "https://play.google.com/store/apps/details?id=com.shareasy.brazil";
-      btn.textContent = "Baixar o app no Android";
-    }
-  })();
+(function(){var ua=navigator.userAgent||"";var btn=document.getElementById("app");var txt=btn.querySelector("span");
+if(/iPhone|iPad|iPod/i.test(ua)){btn.href="https://apps.apple.com/br/app/id1463016592";txt.textContent="Baixar o app no iPhone";}
+else if(/Android/i.test(ua)){btn.href="https://play.google.com/store/apps/details?id=com.shareasy.brazil";txt.textContent="Baixar o app no Android";}})();
 </script>
 </body>
 </html>
