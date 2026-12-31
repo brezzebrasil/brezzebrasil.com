@@ -1,0 +1,21 @@
+name: Temp rename Zamp
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace zamp/index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          rm zamp/index.html
+          git mv zamp/proposta-brezze-brasil-para-a-zamp.html zamp/index.html
+          git commit -m "Atualizar zamp/index.html com a nova versao da proposta Zamp"
+          git push
