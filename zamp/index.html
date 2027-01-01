@@ -283,14 +283,14 @@
   <section id="shoppings">
     <div class="wrap">
       <h2>Mapa de abordagem</h2>
-      <p class="sub">12 empreendimentos em Curitiba, na Região Metropolitana e no Litoral. Anunciaremos os shoppings informando em que loja estaremos em cada shopping. A implantação de cada um é definida em conjunto entre BreZZe Brasil e Zamp.</p>
+      <p class="sub">12 empreendimentos em Curitiba, na Região Metropolitana e em Paranaguá, mais 2 lojas no Litoral, em Matinhos e Guaratuba. Anunciaremos os shoppings informando em que loja estaremos em cada shopping. A implantação de cada um é definida em conjunto entre BreZZe Brasil e Zamp.</p>
       <div class="filtros" role="group" aria-label="Filtrar shoppings por região">
-        <button aria-pressed="true" data-filtro="todos">Todos · 12</button>
+        <button aria-pressed="true" data-filtro="todos">Todos · 14</button>
         <button aria-pressed="false" data-filtro="curitiba">Curitiba · 8</button>
         <button aria-pressed="false" data-filtro="rm">Região Metropolitana · 3</button>
-        <button aria-pressed="false" data-filtro="litoral">Litoral · 1</button>
+        <button aria-pressed="false" data-filtro="litoral">Litoral · 3</button>
       </div>
-      <p class="contador" id="contador">Exibindo 12 empreendimentos.</p>
+      <p class="contador" id="contador">Exibindo 14 pontos.</p>
       <div class="shop-grid" id="shopGrid">
         <article class="shop" data-regiao="curitiba">
           <span class="regiao">Curitiba</span>
@@ -340,6 +340,14 @@
           <span class="regiao">Litoral do Paraná</span>
           <h3>12 · Estação Mall, Paranaguá</h3>
         </article>
+        <article class="shop litoral" data-regiao="litoral">
+          <span class="regiao">Litoral do Paraná</span>
+          <h3>13 · Subway, Matinhos</h3>
+        </article>
+        <article class="shop litoral" data-regiao="litoral">
+          <span class="regiao">Litoral do Paraná</span>
+          <h3>14 · Subway, Guaratuba</h3>
+        </article>
       </div>
     </div>
   </section>
@@ -371,7 +379,7 @@
     var filtros = document.querySelectorAll(".filtros button");
     var shops = document.querySelectorAll(".shop");
     var contador = document.getElementById("contador");
-    var nomes = { todos: "empreendimentos", curitiba: "empreendimentos em Curitiba", rm: "empreendimentos na Região Metropolitana", litoral: "empreendimento no Litoral" };
+    var nomes = { todos: "pontos", curitiba: "empreendimentos em Curitiba", rm: "empreendimentos na Região Metropolitana", litoral: "pontos no Litoral" };
     filtros.forEach(function (btn) {
       btn.addEventListener("click", function () {
         filtros.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
@@ -383,7 +391,7 @@
           s.style.display = ok ? "" : "none";
           if (ok) n++;
         });
-        contador.textContent = "Exibindo " + n + " " + (n === 1 ? "empreendimento no Litoral." : nomes[f] + ".");
+        contador.textContent = "Exibindo " + n + " " + nomes[f] + ".";
       });
     });
   })();
